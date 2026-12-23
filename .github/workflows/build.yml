@@ -4,13 +4,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      mac:
+        description: Modèle de Mac utilisé pour compiler
+        default: macos-latest
 
 permissions:
   contents: read
 
 jobs:
   ipa:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.mac || 'macos-latest' }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
