@@ -1,0 +1,46 @@
+name: Construire l'app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Générer le projet Xcode
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Compiler sans signature
+        run: |
+          xcodebuild \
+            -project TriPhotos.xcodeproj \
+            -target TriPhotos \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Créer le fichier IPA
+        run: |
+          mkdir Payload
+          cp -R build/Release-iphoneos/TriPhotos.app Payload/
+          zip -qry TriPhotos.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TriPhotos
+          path: TriPhotos.ipa
+          if-no-files-found: error

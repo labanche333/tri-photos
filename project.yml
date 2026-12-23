@@ -1,0 +1,25 @@
+name: TriPhotos
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: fr
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  TriPhotos:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: local.triphotos.app
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Tri Photos
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Tri Photos compare tes photos sur ton iPhone pour regrouper celles qui se ressemblent et supprimer celles que tu ne gardes pas."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
